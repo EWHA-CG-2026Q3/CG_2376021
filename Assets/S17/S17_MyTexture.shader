@@ -32,8 +32,12 @@ Shader "CG/S17_MyTexture"
 
                 // 미션 2: 그림 전체를 표면의 왼쪽 아래 1/4에
                 // uv 0 ~ 0.5에서 텍스처 0 ~ 1을 다 읽고, 1을 넘는 곳은 회색
-                float2 p = uv * 2;
-                if (p.x > 1 || p.y > 1) return float4(0.5, 0.5, 0.5, 1);
+                // float2 p = uv * 2;
+                // if (p.x > 1 || p.y > 1) return float4(0.5, 0.5, 0.5, 1);
+
+                // 과제: D3 한 칸만 표면 전체에
+                // D3 칸은 u 0.5 ~ 0.75, v 0 ~ 0.25 → 0.25배로 줄이고 (0.5, 0)만큼 옮김
+                float2 p = uv * 0.25 + float2(0.5, 0);
 
                 return tex2D(_BaseMap, p);
             }
